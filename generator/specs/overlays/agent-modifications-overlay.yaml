@@ -1,0 +1,31 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Speakeasy Modifications
+  version: 0.0.5
+
+actions:
+  - target: $["paths"]["/rest/api/v1/agents/{agent_id}"]["get"]
+    update:
+      x-speakeasy-group: client.agents
+      x-speakeasy-name-override: retrieve
+
+  - target: $["paths"]["/rest/api/v1/agents/{agent_id}/schemas"]["get"]
+    update:
+      x-speakeasy-group: client.agents
+      x-speakeasy-name-override: retrieveSchemas
+
+  - target: $["paths"]["/rest/api/v1/agents/search"]["post"]
+    update:
+      x-speakeasy-group: client.agents
+      x-speakeasy-name-override: list
+
+  - target: $["paths"]["/rest/api/v1/agents/runs/wait"]["post"]
+    update:
+      x-speakeasy-group: client.agents
+      x-speakeasy-name-override: run
+
+  - target: $["paths"]["/rest/api/v1/agents/runs/stream"]["post"]
+    update:
+      x-speakeasy-group: client.agents
+      x-speakeasy-name-override: runStream

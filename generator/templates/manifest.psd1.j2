@@ -1,0 +1,26 @@
+@{
+    RootModule        = 'Glean.psm1'
+    ModuleVersion     = '{{ version }}'
+    GUID              = '{{ guid }}'
+    Author            = 'Generated from gleanwork/open-api'
+    CompanyName       = 'Community'
+    Copyright         = 'Generated PowerShell client for the Glean API.'
+    Description       = 'Full PowerShell client for the published Glean Client + Indexing REST APIs. Generated from the gleanwork/open-api OpenAPI specifications ({{ op_count }} operations).'
+    PowerShellVersion = '7.2'
+    FunctionsToExport = @(
+{% for f in functions %}        '{{ f }}'
+{% endfor %}    )
+    CmdletsToExport   = @()
+    VariablesToExport = @()
+    AliasesToExport   = @(
+{% for a in aliases %}        '{{ a }}'
+{% endfor %}    )
+    PrivateData       = @{
+        PSData = @{
+            Tags         = @('Glean', 'REST', 'API', 'Search', 'Indexing', 'OpenAPI', 'SSO', 'MCP')
+            ProjectUri   = 'https://github.com/gleanwork/open-api'
+            LicenseUri   = ''
+            ReleaseNotes = 'Dual auth (API token + browser SSO cookie capture), pluggable providers, MCP server, integrity-gated installer.'
+        }
+    }
+}

@@ -1,0 +1,446 @@
+[
+  {
+    "function": "Add-GleanCollection",
+    "alias": "Glean.client.collections.addItems"
+  },
+  {
+    "function": "Add-GleanDatasource",
+    "alias": "Glean.indexing.datasources.add"
+  },
+  {
+    "function": "Add-GleanDocument",
+    "alias": "Glean.indexing.documents.addOrUpdate"
+  },
+  {
+    "function": "Add-GleanDocumentIndex",
+    "alias": "Glean.indexing.documents.index"
+  },
+  {
+    "function": "Add-GleanPermission",
+    "alias": "Glean.indexing.permissions.indexGroup"
+  },
+  {
+    "function": "Add-GleanPermissionMembership",
+    "alias": "Glean.indexing.permissions.indexMembership"
+  },
+  {
+    "function": "Add-GleanPermissionUser",
+    "alias": "Glean.indexing.permissions.indexUser"
+  },
+  {
+    "function": "Add-GleanPerson",
+    "alias": "Glean.indexing.people.index"
+  },
+  {
+    "function": "Add-GleanPersonTeam",
+    "alias": "Glean.indexing.people.indexTeam"
+  },
+  {
+    "function": "Add-GleanVerification",
+    "alias": "Glean.client.verification.addReminder"
+  },
+  {
+    "function": "Find-GleanSearch",
+    "alias": "Glean.client.search.autocomplete"
+  },
+  {
+    "function": "Find-GleanSearchRecommendations",
+    "alias": "Glean.client.search.recommendations"
+  },
+  {
+    "function": "Get-GleanAgent",
+    "alias": "Glean.client.agents.retrieve"
+  },
+  {
+    "function": "Get-GleanAgentList",
+    "alias": "Glean.client.agents.list"
+  },
+  {
+    "function": "Get-GleanAgentSchemas",
+    "alias": "Glean.client.agents.retrieveSchemas"
+  },
+  {
+    "function": "Get-GleanAnswer",
+    "alias": "Glean.client.answers.retrieve"
+  },
+  {
+    "function": "Get-GleanAnswerList",
+    "alias": "Glean.client.answers.list"
+  },
+  {
+    "function": "Get-GleanChat",
+    "alias": "Glean.client.chat.retrieve"
+  },
+  {
+    "function": "Get-GleanChatApplication",
+    "alias": "Glean.client.chat.retrieveApplication"
+  },
+  {
+    "function": "Get-GleanChatFile",
+    "alias": "Glean.client.chat.getChatFile"
+  },
+  {
+    "function": "Get-GleanChatFiles",
+    "alias": "Glean.client.chat.retrieveFiles"
+  },
+  {
+    "function": "Get-GleanChatList",
+    "alias": "Glean.client.chat.list"
+  },
+  {
+    "function": "Get-GleanCollection",
+    "alias": "Glean.client.collections.retrieve"
+  },
+  {
+    "function": "Get-GleanCollectionList",
+    "alias": "Glean.client.collections.list"
+  },
+  {
+    "function": "Get-GleanCustomMetadata",
+    "alias": "Glean.indexing.customMetadata.getSchema"
+  },
+  {
+    "function": "Get-GleanDatasource",
+    "alias": "Glean.indexing.datasources.retrieveConfig"
+  },
+  {
+    "function": "Get-GleanDocument",
+    "alias": "Glean.client.documents.retrieve"
+  },
+  {
+    "function": "Get-GleanDocumentByFacets",
+    "alias": "Glean.client.documents.retrieveByFacets"
+  },
+  {
+    "function": "Get-GleanDocumentPermissions",
+    "alias": "Glean.client.documents.retrievePermissions"
+  },
+  {
+    "function": "Get-GleanDocumentSummarize",
+    "alias": "Glean.client.documents.summarize"
+  },
+  {
+    "function": "Get-GleanEntity",
+    "alias": "Glean.client.entities.list"
+  },
+  {
+    "function": "Get-GleanEntityPersonPhoto",
+    "alias": "Glean.client.entities.getPersonPhoto"
+  },
+  {
+    "function": "Get-GleanInsight",
+    "alias": "Glean.client.insights.retrieve"
+  },
+  {
+    "function": "Get-GleanMessage",
+    "alias": "Glean.client.messages.retrieve"
+  },
+  {
+    "function": "Get-GleanPin",
+    "alias": "Glean.client.pins.retrieve"
+  },
+  {
+    "function": "Get-GleanPinList",
+    "alias": "Glean.client.pins.list"
+  },
+  {
+    "function": "Get-GleanSearch",
+    "alias": "Glean.client.search.retrieveFeed"
+  },
+  {
+    "function": "Get-GleanShortcut",
+    "alias": "Glean.client.shortcuts.retrieve"
+  },
+  {
+    "function": "Get-GleanShortcutList",
+    "alias": "Glean.client.shortcuts.list"
+  },
+  {
+    "function": "Get-GleanTool",
+    "alias": "Glean.client.tools.list"
+  },
+  {
+    "function": "Get-GleanToolActionPackAuthStatus",
+    "alias": "Glean.client.tools.getActionPackAuthStatus"
+  },
+  {
+    "function": "Get-GleanVerification",
+    "alias": "Glean.client.verification.list"
+  },
+  {
+    "function": "Invoke-GleanAgent",
+    "alias": "Glean.client.agents.runStream"
+  },
+  {
+    "function": "Invoke-GleanAgentRun",
+    "alias": "Glean.client.agents.run"
+  },
+  {
+    "function": "Invoke-GleanTool",
+    "alias": "Glean.client.tools.run"
+  },
+  {
+    "function": "Measure-GleanDocument",
+    "alias": "Glean.indexing.documents.count"
+  },
+  {
+    "function": "Measure-GleanPerson",
+    "alias": "Glean.indexing.people.count"
+  },
+  {
+    "function": "New-GleanAgent",
+    "alias": "Glean.client.agents.createAgent"
+  },
+  {
+    "function": "New-GleanAnnouncement",
+    "alias": "Glean.client.announcements.create"
+  },
+  {
+    "function": "New-GleanAnswer",
+    "alias": "Glean.client.answers.create"
+  },
+  {
+    "function": "New-GleanAuthentication",
+    "alias": "Glean.client.authentication.checkdatasourceauth"
+  },
+  {
+    "function": "New-GleanAuthenticationToken",
+    "alias": "Glean.client.authentication.createToken"
+  },
+  {
+    "function": "New-GleanChat",
+    "alias": "Glean.client.chat.create"
+  },
+  {
+    "function": "New-GleanCollection",
+    "alias": "Glean.client.collections.create"
+  },
+  {
+    "function": "New-GleanDatasource",
+    "alias": "Glean.indexing.datasource.status"
+  },
+  {
+    "function": "New-GleanDocument",
+    "alias": "Glean.indexing.documents.bulkIndex"
+  },
+  {
+    "function": "New-GleanDocumentDebug",
+    "alias": "Glean.indexing.documents.debug"
+  },
+  {
+    "function": "New-GleanDocumentMany",
+    "alias": "Glean.indexing.documents.debugMany"
+  },
+  {
+    "function": "New-GleanDocumentStatus",
+    "alias": "Glean.indexing.documents.status"
+  },
+  {
+    "function": "New-GleanEntity",
+    "alias": "Glean.client.entities.readPeople"
+  },
+  {
+    "function": "New-GleanPermission",
+    "alias": "Glean.indexing.permissions.authorizeBetaUsers"
+  },
+  {
+    "function": "New-GleanPermissionIndexGroups",
+    "alias": "Glean.indexing.permissions.bulkIndexGroups"
+  },
+  {
+    "function": "New-GleanPermissionIndexMemberships",
+    "alias": "Glean.indexing.permissions.bulkIndexMemberships"
+  },
+  {
+    "function": "New-GleanPermissionIndexUsers",
+    "alias": "Glean.indexing.permissions.bulkIndexUsers"
+  },
+  {
+    "function": "New-GleanPerson",
+    "alias": "Glean.indexing.people.bulkIndex"
+  },
+  {
+    "function": "New-GleanPersonDebug",
+    "alias": "Glean.indexing.people.debug"
+  },
+  {
+    "function": "New-GleanPersonIndexTeams",
+    "alias": "Glean.indexing.people.bulkIndexTeams"
+  },
+  {
+    "function": "New-GleanPin",
+    "alias": "Glean.client.pins.create"
+  },
+  {
+    "function": "New-GleanShortcut",
+    "alias": "Glean.client.shortcuts.create"
+  },
+  {
+    "function": "New-GleanShortcutIndex",
+    "alias": "Glean.indexing.shortcuts.bulkIndex"
+  },
+  {
+    "function": "New-GleanTool",
+    "alias": "Glean.client.tools.authorizeActionPack"
+  },
+  {
+    "function": "New-GleanTroubleshooting",
+    "alias": "Glean.indexing.troubleshooting.events"
+  },
+  {
+    "function": "Remove-GleanAnnouncement",
+    "alias": "Glean.client.announcements.delete"
+  },
+  {
+    "function": "Remove-GleanAnswer",
+    "alias": "Glean.client.answers.delete"
+  },
+  {
+    "function": "Remove-GleanChat",
+    "alias": "Glean.client.chat.delete"
+  },
+  {
+    "function": "Remove-GleanChatAll",
+    "alias": "Glean.client.chat.deleteAll"
+  },
+  {
+    "function": "Remove-GleanChatFiles",
+    "alias": "Glean.client.chat.deleteFiles"
+  },
+  {
+    "function": "Remove-GleanCollection",
+    "alias": "Glean.client.collections.delete"
+  },
+  {
+    "function": "Remove-GleanCollectionItem",
+    "alias": "Glean.client.collections.deleteItem"
+  },
+  {
+    "function": "Remove-GleanCustomMetadata",
+    "alias": "Glean.indexing.customMetadata.delete"
+  },
+  {
+    "function": "Remove-GleanCustomMetadataSchema",
+    "alias": "Glean.indexing.customMetadata.deleteSchema"
+  },
+  {
+    "function": "Remove-GleanDocument",
+    "alias": "Glean.indexing.documents.delete"
+  },
+  {
+    "function": "Remove-GleanPermission",
+    "alias": "Glean.indexing.permissions.deleteGroup"
+  },
+  {
+    "function": "Remove-GleanPermissionMembership",
+    "alias": "Glean.indexing.permissions.deleteMembership"
+  },
+  {
+    "function": "Remove-GleanPermissionUser",
+    "alias": "Glean.indexing.permissions.deleteUser"
+  },
+  {
+    "function": "Remove-GleanPerson",
+    "alias": "Glean.indexing.people.delete"
+  },
+  {
+    "function": "Remove-GleanPersonTeam",
+    "alias": "Glean.indexing.people.deleteTeam"
+  },
+  {
+    "function": "Remove-GleanPin",
+    "alias": "Glean.client.pins.remove"
+  },
+  {
+    "function": "Remove-GleanShortcut",
+    "alias": "Glean.client.shortcuts.delete"
+  },
+  {
+    "function": "Search-GleanSearch",
+    "alias": "Glean.client.search.query"
+  },
+  {
+    "function": "Search-GleanSearchAsAdmin",
+    "alias": "Glean.client.search.queryAsAdmin"
+  },
+  {
+    "function": "Send-GleanChat",
+    "alias": "Glean.client.chat.uploadFiles"
+  },
+  {
+    "function": "Send-GleanShortcut",
+    "alias": "Glean.indexing.shortcuts.upload"
+  },
+  {
+    "function": "Set-GleanAgent",
+    "alias": "Glean.client.agents.editAgent"
+  },
+  {
+    "function": "Set-GleanAnnouncement",
+    "alias": "Glean.client.announcements.update"
+  },
+  {
+    "function": "Set-GleanAnswer",
+    "alias": "Glean.client.answers.update"
+  },
+  {
+    "function": "Set-GleanCollection",
+    "alias": "Glean.client.collections.update"
+  },
+  {
+    "function": "Set-GleanCollectionItem",
+    "alias": "Glean.client.collections.updateItem"
+  },
+  {
+    "function": "Set-GleanCustomMetadata",
+    "alias": "Glean.indexing.customMetadata.upsertSchema"
+  },
+  {
+    "function": "Set-GleanCustomMetadataUpsert",
+    "alias": "Glean.indexing.customMetadata.upsert"
+  },
+  {
+    "function": "Set-GleanPermission",
+    "alias": "Glean.indexing.permissions.updatePermissions"
+  },
+  {
+    "function": "Set-GleanPin",
+    "alias": "Glean.client.pins.update"
+  },
+  {
+    "function": "Set-GleanShortcut",
+    "alias": "Glean.client.shortcuts.update"
+  },
+  {
+    "function": "Submit-GleanActivity",
+    "alias": "Glean.client.activity.report"
+  },
+  {
+    "function": "Submit-GleanActivityFeedback",
+    "alias": "Glean.client.activity.feedback"
+  },
+  {
+    "function": "Submit-GleanDocument",
+    "alias": "Glean.indexing.documents.processAll"
+  },
+  {
+    "function": "Submit-GleanPermission",
+    "alias": "Glean.indexing.permissions.processMemberships"
+  },
+  {
+    "function": "Submit-GleanPerson",
+    "alias": "Glean.indexing.people.processAllEmployeesAndTeams"
+  },
+  {
+    "function": "Test-GleanDocument",
+    "alias": "Glean.indexing.documents.checkAccess"
+  },
+  {
+    "function": "Test-GleanVerification",
+    "alias": "Glean.client.verification.verify"
+  },
+  {
+    "function": "Update-GleanAuthentication",
+    "alias": "Glean.indexing.authentication.rotateToken"
+  }
+]

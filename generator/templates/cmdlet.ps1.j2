@@ -1,0 +1,157 @@
+{{ '<#' }}
+.SYNOPSIS
+{{ synopsis }}
+{% if description %}
+.DESCRIPTION
+{{ description }}
+{% endif %}
+{% for p in params %}
+.PARAMETER {{ p.ps_name }}
+{{ p.help }} (maps to {{ p.location }} '{{ p.wire }}'){% if p.required %} Required.{% endif %}
+
+{% endfor %}
+{% if has_object_body %}
+.PARAMETER Body
+The full request body as a hashtable, sent verbatim. Use this instead of the individual
+field parameters when the body uses oneOf/anyOf shapes or deeply nested objects.
+{% endif %}
+{% if paginate %}
+.PARAMETER All
+Automatically follow the response cursor and return every page of results.
+{% endif %}
+.PARAMETER Raw
+Return the raw, undeserialized HTTP response instead of the parsed object.
+{% if not idempotent %}
+.PARAMETER RetryUnsafe
+Allow this non-idempotent operation to be retried on HTTP 429/503. Off by default to avoid
+duplicating side effects.
+{% endif %}
+.LINK
+https://developers.glean.com/api/{{ api }}-api/{{ method }}
+.EXAMPLE
+{{ example }}
+{{ '#>' }}
+function {{ function }} {
+    [CmdletBinding({% if should_process %}SupportsShouldProcess, {% endif %}{% if has_object_body %}DefaultParameterSetName = 'Fields'{% else %}DefaultParameterSetName = '__AllParameterSets'{% endif %})]
+    [OutputType([object])]
+    param(
+{% for p in params %}
+        [Parameter({% if p.mandatory %}Mandatory = $true, {% endif %}{% if p.param_set != '__AllParameterSets' %}ParameterSetName = '{{ p.param_set }}', {% endif %}{% if p.pipeline %}ValueFromPipelineByPropertyName = $true, {% endif %}HelpMessage = {{ p.help_literal }})]
+        {{ p.ps_type }}
+        ${{ '{' }}{{ p.ps_name }}{{ '}' }},
+
+{% endfor %}
+{%- if has_object_body %}
+        [Parameter(ParameterSetName = 'Body', HelpMessage = 'The full request body, sent verbatim.')]
+        [hashtable]
+        ${Body},
+
+{% endif %}
+{%- if has_raw_body %}
+        [Parameter({% if body_required %}Mandatory = $true, {% endif %}HelpMessage = 'The request body, sent verbatim.')]
+        [object]
+        ${Body},
+
+{% endif %}
+{%- if multipart %}
+        [Parameter(Mandatory = $true, HelpMessage = 'Path to the file to upload.')]
+        [string]
+        ${InputFile},
+
+{% endif %}
+{%- if paginate %}
+        [Parameter(HelpMessage = 'Follow the cursor and return all pages.')]
+        [switch]
+        ${All},
+
+{% endif %}
+{%- if not idempotent %}
+        [Parameter(HelpMessage = 'Permit retry of this non-idempotent call on 429/503.')]
+        [switch]
+        ${RetryUnsafe},
+
+{% endif %}
+        [Parameter(HelpMessage = 'Return the raw HTTP response.')]
+        [switch]
+        ${Raw}
+    )
+
+    process {
+        # Internal locals are '$__'-prefixed so they can never collide (PowerShell variable
+        # names are case-insensitive) with a generated parameter such as -Query or -Body.
+        $__query = @{}
+        $__queryMeta = @{}
+        $__headers = @{}
+        $__pathParams = @{}
+{% for p in params if p.location == 'query' %}
+        if ($PSBoundParameters.ContainsKey('{{ p.ps_name }}')) {
+            $__query['{{ p.wire }}'] = ${{ '{' }}{{ p.ps_name }}{{ '}' }}
+            $__queryMeta['{{ p.wire }}'] = @{ style = {{ p.style_literal }}; explode = {{ p.explode_literal }} }
+        }
+{% endfor %}
+{% for p in params if p.location == 'header' %}
+        if ($PSBoundParameters.ContainsKey('{{ p.ps_name }}')) { $__headers['{{ p.wire }}'] = ${{ '{' }}{{ p.ps_name }}{{ '}' }} }
+{% endfor %}
+{% for p in params if p.location == 'path' %}
+        $__pathParams['{{ p.wire }}'] = ${{ '{' }}{{ p.ps_name }}{{ '}' }}
+{% endfor %}
+{% if has_object_body %}
+        if ($PSCmdlet.ParameterSetName -eq 'Body') {
+            $__body = $Body
+        }
+        else {
+            $__body = @{}
+{% for p in params if p.location == 'body' %}
+            if ($PSBoundParameters.ContainsKey('{{ p.ps_name }}')) { $__body['{{ p.wire }}'] = ${{ '{' }}{{ p.ps_name }}{{ '}' }} }
+{% endfor %}
+        }
+{% elif has_raw_body %}
+        $__body = $Body
+{% else %}
+        $__body = $null
+{% endif %}
+
+        $__invoke = @{
+            Api        = '{{ api }}'
+            Method     = '{{ http_method_upper }}'
+            Path       = '{{ path }}'
+            PathParam  = $__pathParams
+            Query      = $__query
+            QueryMeta  = $__queryMeta
+            Header     = $__headers
+        }
+{% if multipart %}
+        $__invoke['InputFile'] = $InputFile
+{% endif %}
+        if ($null -ne $__body) { $__invoke['Body'] = $__body }
+{% if idempotent %}
+        $__invoke['Idempotent'] = $true
+{% else %}
+        if ($RetryUnsafe) { $__invoke['Idempotent'] = $true }
+{% endif %}
+        if ($Raw) { $__invoke['Raw'] = $true }
+{% if paginate %}
+        if ($All) {
+            $__invoke['All'] = $true
+            $__invoke['Paginate'] = @{
+                RequestCursor  = '{{ paginate.request_cursor }}'
+                ResponseCursor = '{{ paginate.response_cursor }}'
+                MoreField      = {{ paginate.more_literal }}
+                ItemField      = {{ paginate.item_literal }}
+            }
+        }
+{% endif %}
+{% if multipart %}
+        $__caller = 'Invoke-GleanMultipart'
+{% else %}
+        $__caller = 'Invoke-GleanRequest'
+{% endif %}
+{% if should_process %}
+        if ($PSCmdlet.ShouldProcess('{{ path }}', '{{ function }}')) {
+            & $__caller @__invoke
+        }
+{% else %}
+        & $__caller @__invoke
+{% endif %}
+    }
+}
